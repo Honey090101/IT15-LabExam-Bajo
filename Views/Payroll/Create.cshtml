@@ -1,0 +1,58 @@
+@model IT15_LabExam_Bajo.Models.Payroll
+@{
+    ViewData["Title"] = "Add Payroll Record";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">+ Add Payroll Record</h1>
+        <p class="page-subtitle">Enter payroll details. Gross Pay and Net Pay are computed automatically.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">← Back to Payroll</a>
+</div>
+
+<div class="card form-card">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="EmployeeId" class="form-label">Employee</label>
+            <select asp-for="EmployeeId" class="form-control" asp-items="ViewBag.Employees">
+                <option value="">-- Select Employee --</option>
+            </select>
+            <span asp-validation-for="EmployeeId" class="field-error"></span>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Date" class="form-label"></label>
+                <input asp-for="Date" class="form-control" type="date" />
+                <span asp-validation-for="Date" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DaysWorked" class="form-label"></label>
+                <input asp-for="DaysWorked" class="form-control" type="number" step="0.5" min="0.5" max="31" placeholder="e.g. 22" />
+                <span asp-validation-for="DaysWorked" class="field-error"></span>
+            </div>
+        </div>
+
+        <div class="form-group form-group-half">
+            <label asp-for="Deduction" class="form-label"></label>
+            <div class="input-prefix-wrap">
+                <span class="input-prefix">₱</span>
+                <input asp-for="Deduction" class="form-control" type="number" step="0.01" min="0" placeholder="0.00" />
+            </div>
+            <span class="field-hint">Include SSS, PhilHealth, Pag-IBIG, or other deductions.</span>
+            <span asp-validation-for="Deduction" class="field-error"></span>
+        </div>
+
+        <div class="compute-note">
+            <strong>ℹ Auto-computed on save:</strong> Gross Pay = Days Worked × Daily Rate &nbsp;|&nbsp; Net Pay = Gross Pay − Deduction
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Save Payroll</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

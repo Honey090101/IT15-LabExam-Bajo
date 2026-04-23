@@ -1,0 +1,88 @@
+@model IEnumerable<IT15_LabExam_Bajo.Models.Payroll>
+@{
+    var employee = ViewBag.Employee as IT15_LabExam_Bajo.Models.Employee;
+    ViewData["Title"] = $"Payroll - {employee?.FullName}";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">💰 Payroll History</h1>
+        <p class="page-subtitle">Records for <strong>@employee?.FullName</strong> &mdash; @employee?.Position (@employee?.Department)</p>
+    </div>
+    <div class="action-group">
+        <a asp-action="Create" asp-route-employeeId="@employee?.EmployeeId" class="btn btn-primary">+ Add Payroll</a>
+        <a asp-controller="Employee" asp-action="Index" class="btn btn-secondary">← Employees</a>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="summary-bar">
+        <div class="summary-item">
+            <span class="summary-label">Total Records</span>
+            <span class="summary-value">@Model.Count()</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Total Days Worked</span>
+            <span class="summary-value">@Model.Sum(p => p.DaysWorked)</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Total Gross Pay</span>
+            <span class="summary-value">₱ @Model.Sum(p => p.GrossPay).ToString("N2")</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Total Deductions</span>
+            <span class="summary-value text-danger">₱ @Model.Sum(p => p.Deduction).ToString("N2")</span>
+        </div>
+        <div class="summary-item highlight">
+            <span class="summary-label">Total Net Pay</span>
+            <span class="summary-value">₱ @Model.Sum(p => p.NetPay).ToString("N2")</span>
+        </div>
+    </div>
+}
+
+<div class="card">
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Payroll ID</th>
+                    <th>Date</th>
+                    <th>Days Worked</th>
+                    <th>Daily Rate</th>
+                    <th>Gross Pay</th>
+                    <th>Deduction</th>
+                    <th class="highlight-col">Net Pay</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td><span class="badge">PAY-@p.PayrollId.ToString("D4")</span></td>
+                        <td>@p.Date.ToString("MMM dd, yyyy")</td>
+                        <td class="text-center">@p.DaysWorked</td>
+                        <td class="text-right">₱ @employee?.DailyRate.ToString("N2")</td>
+                        <td class="text-right">₱ @p.GrossPay.ToString("N2")</td>
+                        <td class="text-right text-danger">₱ @p.Deduction.ToString("N2")</td>
+                        <td class="text-right net-pay">₱ @p.NetPay.ToString("N2")</td>
+                        <td>
+                            <div class="action-group">
+                                <a asp-action="Edit" asp-route-id="@p.PayrollId" class="btn btn-sm btn-warning">✏ Edit</a>
+                                <a asp-action="Delete" asp-route-id="@p.PayrollId" class="btn btn-sm btn-danger">🗑 Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <p>No payroll records yet for this employee. <a asp-action="Create" asp-route-employeeId="@employee?.EmployeeId">Add first record.</a></p>
+        </div>
+    }
+</div>

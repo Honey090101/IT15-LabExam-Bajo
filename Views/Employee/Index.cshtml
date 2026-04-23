@@ -1,0 +1,59 @@
+@model IEnumerable<IT15_LabExam_Bajo.Models.Employee>
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">👤 Employee List</h1>
+        <p class="page-subtitle">Manage all employee records</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Add Employee</a>
+</div>
+
+<div class="card">
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Employee ID</th>
+                    <th>Full Name</th>
+                    <th>Position</th>
+                    <th>Department</th>
+                    <th>Daily Rate</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int row = 1; }
+                @foreach (var emp in Model)
+                {
+                    <tr>
+                        <td>@row</td>
+                        <td><span class="badge">EMP-@emp.EmployeeId.ToString("D4")</span></td>
+                        <td><strong>@emp.FullName</strong></td>
+                        <td>@emp.Position</td>
+                        <td>@emp.Department</td>
+                        <td class="text-right">₱ @emp.DailyRate.ToString("N2")</td>
+                        <td>
+                            <div class="action-group">
+                                <a asp-controller="Payroll" asp-action="ByEmployee" asp-route-id="@emp.EmployeeId" class="btn btn-sm btn-info">💰 Payroll</a>
+                                <a asp-action="Edit" asp-route-id="@emp.EmployeeId" class="btn btn-sm btn-warning">✏ Edit</a>
+                                <a asp-action="Delete" asp-route-id="@emp.EmployeeId" class="btn btn-sm btn-danger">🗑 Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                    row++;
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <p>No employees found. <a asp-action="Create">Add the first employee.</a></p>
+        </div>
+    }
+</div>

@@ -1,0 +1,58 @@
+@model IEnumerable<IT15_LabExam_Bajo.Models.Payroll>
+@{
+    ViewData["Title"] = "All Payroll Records";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">💰 All Payroll Records</h1>
+        <p class="page-subtitle">Overview of all payroll transactions</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Add Payroll</a>
+</div>
+
+<div class="card">
+    @if (Model.Any())
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Payroll ID</th>
+                    <th>Employee</th>
+                    <th>Date</th>
+                    <th>Days Worked</th>
+                    <th>Gross Pay</th>
+                    <th>Deduction</th>
+                    <th class="highlight-col">Net Pay</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td><span class="badge">PAY-@p.PayrollId.ToString("D4")</span></td>
+                        <td><a asp-action="ByEmployee" asp-route-id="@p.EmployeeId">@p.Employee?.FullName</a></td>
+                        <td>@p.Date.ToString("MMM dd, yyyy")</td>
+                        <td class="text-center">@p.DaysWorked</td>
+                        <td class="text-right">₱ @p.GrossPay.ToString("N2")</td>
+                        <td class="text-right text-danger">₱ @p.Deduction.ToString("N2")</td>
+                        <td class="text-right net-pay">₱ @p.NetPay.ToString("N2")</td>
+                        <td>
+                            <div class="action-group">
+                                <a asp-action="Edit" asp-route-id="@p.PayrollId" class="btn btn-sm btn-warning">✏ Edit</a>
+                                <a asp-action="Delete" asp-route-id="@p.PayrollId" class="btn btn-sm btn-danger">🗑 Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <p>No payroll records found. <a asp-action="Create">Add a payroll record.</a></p>
+        </div>
+    }
+</div>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TechCore Solutions</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="brand">
+                <span class="brand-icon">⚙</span>
+                <span class="brand-name">TechCore Solutions</span>
+                <span class="brand-sub">Employee &amp; Payroll System</span>
+            </div>
+            <ul class="nav-links">
+                <li><a asp-controller="Employee" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Employee" ? "active" : "")">👤 Employees</a></li>
+                <li><a asp-controller="Payroll" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Payroll" ? "active" : "")">💰 Payroll</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">✔ @TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">✖ @TempData["Error"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 TechCore Solutions &mdash; IT15 Lab Exam &mdash; Bajo</p>
+    </footer>
+</body>
+</html>
